@@ -184,7 +184,6 @@ async function run() {
 
   app.get("/users/me", verifyJwt, attachCurrentUser(usersCollection), async (req, res) => {
     res.send(req.currentUser);
-    console.log("Current user:", req.currentUser);
   });
 
   app.patch("/users/me", verifyJwt, attachCurrentUser(usersCollection), async (req, res) => {
